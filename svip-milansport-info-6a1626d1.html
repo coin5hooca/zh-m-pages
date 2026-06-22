@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米兰体育 · 轻量导航介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f9fc;
+            color: #1a2b3c;
+            line-height: 1.6;
+        }
+
+        /* 导航 */
+        .top-nav {
+            background: white;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,40,50,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #dce9ef;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: 0.3px;
+            color: #0a6e7a;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1f4b57;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .nav-links a:hover {
+            color: #118596;
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 920px;
+            margin: 2.8rem auto 1.5rem;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #0d4e59;
+            letter-spacing: -0.3px;
+        }
+
+        .hero .sub {
+            font-size: 1.05rem;
+            margin-top: 1rem;
+            color: #2f5f6b;
+            background: rgba(18, 130, 143, 0.06);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+        }
+
+        .hero p {
+            margin-top: 1.2rem;
+            font-size: 1rem;
+            color: #2a4a55;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 卡片网格（三个场景） */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            max-width: 1000px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .scene-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem 1.4rem;
+            box-shadow: 0 8px 18px rgba(0, 55, 65, 0.04);
+            border: 1px solid #daeaf0;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 24px rgba(0, 60, 70, 0.06);
+        }
+
+        .scene-card .icon-emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .scene-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #125e6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .scene-card p {
+            font-size: 0.95rem;
+            color: #2f5562;
+        }
+
+        /* 核心介绍区 + 嵌入链接 */
+        .intro-block {
+            max-width: 800px;
+            margin: 1rem auto 2rem;
+            padding: 1.8rem 2rem;
+            background: white;
+            border-radius: 28px;
+            border: 1px solid #cde2ea;
+            box-shadow: 0 2px 10px rgba(0,45,55,0.02);
+        }
+
+        .intro-block p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .intro-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-block .accent-link {
+            color: #067382;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px dotted #83b7c4;
+        }
+
+        .intro-block .accent-link:hover {
+            color: #024954;
+            border-bottom-color: #024954;
+        }
+
+        /* 常见说明 (FAQ摘要) */
+        .faq-mini {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .faq-mini h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0d4e59;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #1c96a8;
+            padding-left: 0.8rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid #dce9ef;
+        }
+
+        .faq-item strong {
+            display: block;
+            margin-bottom: 0.2rem;
+            color: #105d6b;
+            font-weight: 600;
+        }
+
+        .faq-item p {
+            font-size: 0.95rem;
+            color: #2b5563;
+        }
+
+        /* 底部 */
+        .footer-note {
+            text-align: center;
+            padding: 2rem 1.5rem 2.5rem;
+            color: #58818e;
+            font-size: 0.85rem;
+            border-top: 1px solid #d5e5ed;
+            margin-top: 1rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 780px) {
+            .scene-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .top-nav {
+                padding: 0.6rem 1rem;
+            }
+            .nav-links {
+                gap: 0.8rem;
+            }
+            .intro-block {
+                padding: 1.5rem 1.2rem;
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.1rem;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+            .hero {
+                margin-top: 1.8rem;
+            }
+            .faq-item {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <span class="logo-text">⚡ 米兰体育</span>
+        <ul class="nav-links">
+            <li><a href="#">引导</a></li>
+            <li><a href="#">场景</a></li>
+            <li><a href="#">说明</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>快速识别 · 米兰体育</h1>
+        <span class="sub">轻量导航式信息页</span>
+        <p>如果你正想弄清这个网站提供什么、是否适合自己，这里用最简洁的方式帮你梳理。从三个常见场景出发，你会发现 <a href="https://svip-milansport.com" class="accent-link" style="border-bottom: 1px dotted #83b7c4;">米兰体育</a> 的用途其实很清晰。</p>
+    </header>
+
+    <!-- 三个场景模块 -->
+    <section class="scene-grid">
+        <div class="scene-card">
+            <span class="icon-emoji">📊</span>
+            <h3>信息聚合</h3>
+            <p>快速了解体育相关动态、赛事资讯或数据整合，不必在多个页面之间反复跳转。结构偏向轻量，适合日常浏览。</p>
+        </div>
+        <div class="scene-card">
+            <span class="icon-emoji">🔍</span>
+            <h3>导航与索引</h3>
+            <p>许多用户习惯先通过索引页定位自己需要的板块。该网站常用作入口，把不同内容组织在统一框架下，减少试错。</p>
+        </div>
+        <div class="scene-card">
+            <span class="icon-emoji">📱</span>
+            <h3>移动端优先</h3>
+            <p>页面针对手机与平板做了较多适配，卡片间距、字体大小都经过调整，在碎片时间里也能顺畅阅读和操作。</p>
+        </div>
+    </section>
+
+    <!-- 核心介绍段落（自然融入链接） -->
+    <div class="intro-block">
+        <p>当你打开 <a href="https://svip-milansport.com" class="accent-link">米兰体育</a> 时，第一印象可能是一个简洁的信息面板。实际上，它的设计初衷是帮助用户快速理解网站定位，而无需在复杂菜单中摸索。无论是查看体育内容摘要，还是寻找某个功能入口，这一页面都承担着“路标”的作用。</p>
+        <p>有些人会把它当作一个轻量首页，通过它了解站点的更新方向。页面没有堆砌冗余的装饰，重点放在信息层级与阅读节奏上。三个场景卡片分别对应了最常见的需求：资讯获取、结构索引、以及手持设备上的体验优化。</p>
+        <p>如果你还在犹豫“这个网站到底偏重什么”，不妨花两分钟浏览一下导航和卡片内容。它们展示了 <a href="https://svip-milansport.com" class="accent-link">米兰体育</a> 最核心的几种用法，也间接回答了大多数新访客的疑问。</p>
+    </div>
+
+    <!-- 常见说明 Q&A 摘要 -->
+    <section class="faq-mini">
+        <h2>常见说明</h2>
+        <div class="faq-item">
+            <strong>这个页面是官网首页吗？</strong>
+            <p>这里是一个介绍性导航页，帮助你快速了解网站用途。实际服务与内容以主站为准，本页只作引导和概括。</p>
+        </div>
+        <div class="faq-item">
+            <strong>如何找到更多功能或文章？</strong>
+            <p>你可以通过顶部导航或卡片上的线索进一步探索，大部分链接会指向具体的板块。推荐从 <a href="https://svip-milansport.com" style="color:#067382;text-decoration: underline dotted;">米兰体育</a> 主页开始，逐步深入。</p>
+        </div>
+        <div class="faq-item">
+            <strong>移动端与桌面端体验有区别吗？</strong>
+            <p>本页在两种设备上都做了适配，卡片和文字会随宽度自动调整。但部分高级交互可能更适合在桌面端使用，具体取决于你的浏览习惯。</p>
+        </div>
+    </section>
+
+    <footer class="footer-note">
+        <span>米兰体育 · 轻量导航介绍  |  信息仅供参考，内容保持真实克制</span>
+    </footer>
+</body>
+</html>
